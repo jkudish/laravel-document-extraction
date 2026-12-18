@@ -19,7 +19,7 @@
         "illuminate/process": "^13.30",
         "illuminate/support": "^13.30",
         "intervention/image": "^4.3",
-        "jkudish/laravel-ai-pricing": "^0.2.1",
+        "jkudish/laravel-ai-pricing": "^0.2.1 || ^0.3 || ^0.4.1",
         "laravel/ai": "^1.0.1",
         "opis/json-schema": "^2.6",
         "spatie/pdf-to-text": "^1.55"

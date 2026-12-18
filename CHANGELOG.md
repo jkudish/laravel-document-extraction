@@ -2,6 +2,14 @@
 
 All notable changes to Laravel Document Extraction are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Allow Laravel AI Pricing `^0.3` and `^0.4.1` alongside `^0.2.1`, so applications
+  can take its newer pricing snapshots. Extraction uses only the cost resolver, quote,
+  completeness and money types, which 0.3 and 0.4 keep compatible.
+
 ## [0.2.0] - 2026-10-01
 
 ### Changed

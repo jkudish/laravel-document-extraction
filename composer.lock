@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "17382ba6395754a2423af2557895bf26",
+    "content-hash": "c7b62a7c699c35c834d8e93f3f5e8093",
     "packages": [
         {
             "name": "brick/math",
@@ -1201,16 +1201,16 @@
         },
         {
             "name": "jkudish/laravel-ai-pricing",
-            "version": "v0.2.1",
+            "version": "v0.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jkudish/laravel-ai-pricing.git",
-                "reference": "f7a4be29a2a82656e417251ab3e4c7fa22493d00"
+                "reference": "e17e3f76588a5e243b9e22013f030de1afaa2ccd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jkudish/laravel-ai-pricing/zipball/f7a4be29a2a82656e417251ab3e4c7fa22493d00",
-                "reference": "f7a4be29a2a82656e417251ab3e4c7fa22493d00",
+                "url": "https://api.github.com/repos/jkudish/laravel-ai-pricing/zipball/e17e3f76588a5e243b9e22013f030de1afaa2ccd",
+                "reference": "e17e3f76588a5e243b9e22013f030de1afaa2ccd",
                 "shasum": ""
             },
             "require": {
@@ -1280,7 +1280,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-28T04:02:19+00:00"
+            "time": "2026-11-28T09:25:51+00:00"
         },
         {
             "name": "laravel/ai",
@@ -7018,21 +7018,21 @@
         },
         {
             "name": "jkudish/pest-plugin-ai-benchmarks",
-            "version": "v0.2.0",
+            "version": "v0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jkudish/pest-plugin-ai-benchmarks.git",
-                "reference": "d6aebe98a21cc0fac805d0dcf582cd4f682c36d5"
+                "reference": "a47b8c2aaf0d9a96983706f739dfcd964fbbb3dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jkudish/pest-plugin-ai-benchmarks/zipball/d6aebe98a21cc0fac805d0dcf582cd4f682c36d5",
-                "reference": "d6aebe98a21cc0fac805d0dcf582cd4f682c36d5",
+                "url": "https://api.github.com/repos/jkudish/pest-plugin-ai-benchmarks/zipball/a47b8c2aaf0d9a96983706f739dfcd964fbbb3dc",
+                "reference": "a47b8c2aaf0d9a96983706f739dfcd964fbbb3dc",
                 "shasum": ""
             },
             "require": {
                 "illuminate/contracts": "^13.23",
-                "jkudish/laravel-ai-pricing": "^0.2.0",
+                "jkudish/laravel-ai-pricing": "^0.2.0 || ^0.3.0 || ^0.4.1",
                 "pestphp/pest": "^5.2.1",
                 "pestphp/pest-plugin-evals": "^5.1",
                 "php": "^8.4",
@@ -7109,7 +7109,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-01T10:06:01+00:00"
+            "time": "2026-10-15T09:09:26+00:00"
         },
         {
             "name": "larastan/larastan",
