@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use Jkudish\DocumentExtraction\Tests\TestCase;
+use Laravel\Ai\Responses\Data\Meta;
+use Laravel\Ai\Responses\Data\TextUsage;
+use Laravel\Ai\Responses\StructuredTextResponse;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 
@@ -22,6 +25,18 @@ pest()->tia()
         'tests/Fixtures/Grouping/*' => 'tests/Feature',
         'tests/Fixtures/*' => 'tests/Unit/FixtureTest.php',
     ]);
+
+/**
+ * Fake a provider's raw structured-output text. From laravel/ai 1.3, a plain string
+ * fake for a structured agent reaches the package as empty structured data, so tests
+ * of raw-text validation must carry the text and its decoded value together.
+ */
+function providerOutput(string $text): StructuredTextResponse
+{
+    $decoded = json_decode($text, true);
+
+    return new StructuredTextResponse(is_array($decoded) ? $decoded : [], $text, new TextUsage, new Meta('openai', 'test-model'));
+}
 
 function recordTiaExecution(string $test): void
 {

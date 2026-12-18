@@ -387,7 +387,7 @@ it('rejects a schema the native compiler cannot serialize before provider dispat
 
 it('accepts locally valid nullable nested empty-object and empty-list output', function (): void {
     InlineSchemaAgent::fake([
-        '{"name":null,"details":{},"lines":[]}',
+        providerOutput('{"name":null,"details":{},"lines":[]}'),
     ])->preventStrayPrompts();
 
     $result = app(DocumentExtraction::class)
@@ -404,7 +404,7 @@ it('accepts locally valid nullable nested empty-object and empty-list output', f
 });
 
 it('rejects swapped empty-object and empty-list identities before associative conversion', function (string $response): void {
-    InlineSchemaAgent::fake([$response])->preventStrayPrompts();
+    InlineSchemaAgent::fake([providerOutput($response)])->preventStrayPrompts();
 
     $result = app(DocumentExtraction::class)
         ->fromString('source', 'text/plain')
@@ -437,7 +437,7 @@ it('preserves an original empty JSON object before associative conversion', func
 });
 
 it('rejects malformed truncated missing mistyped extra and root-list JSON locally', function (string $response): void {
-    InlineSchemaAgent::fake([$response])->preventStrayPrompts();
+    InlineSchemaAgent::fake([providerOutput($response)])->preventStrayPrompts();
 
     $result = app(DocumentExtraction::class)
         ->fromString('source', 'text/plain')
@@ -461,7 +461,7 @@ it('rejects malformed truncated missing mistyped extra and root-list JSON locall
 ]);
 
 it('rejects provider output that is not valid UTF-8', function (): void {
-    InlineSchemaAgent::fake(["{\"value\":\"\xB1\"}"])->preventStrayPrompts();
+    InlineSchemaAgent::fake([providerOutput("{\"value\":\"\xB1\"}")])->preventStrayPrompts();
 
     $result = app(DocumentExtraction::class)
         ->fromString('source', 'text/plain')
@@ -695,7 +695,7 @@ it('fails observably when middleware prompts the same agent before forwarding', 
 });
 
 it('cleans invocation scope after exceptions and across sequential requests', function (): void {
-    InlineSchemaAgent::fake(['not json'])->preventStrayPrompts();
+    InlineSchemaAgent::fake([providerOutput('not json')])->preventStrayPrompts();
     $failed = app(DocumentExtraction::class)
         ->fromString('first', 'text/plain')
         ->schema(fn (JsonSchema $schema): array => ['value' => $schema->string()->required()])
@@ -790,7 +790,7 @@ it('rejects oversized prepared visual payloads before provider egress', function
 
 it('enforces aggregate UTF-8 AI output bytes without truncation', function (): void {
     config()->set('extraction.limits.retained_output_bytes', 10);
-    InlineSchemaAgent::fake(['{"value":"too long"}'])->preventStrayPrompts();
+    InlineSchemaAgent::fake([providerOutput('{"value":"too long"}')])->preventStrayPrompts();
 
     expect(fn () => app(DocumentExtraction::class)
         ->fromString('source', 'text/plain')

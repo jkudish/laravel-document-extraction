@@ -369,7 +369,7 @@ it('does not invent a whole-source group for malformed empty or overlapping dete
         ->and($result->complete())->toBeFalse();
     InlineSchemaAgent::assertNeverPrompted();
 })->with([
-    'malformed JSON' => ['not json', 'detection_failed'],
+    'malformed JSON' => [providerOutput('not json'), 'detection_failed'],
     'missing group ambiguity' => [['groups' => [['pages' => [1, 2]]]], 'detection_failed'],
     'extra detector field' => [['groups' => [[
         'pages' => [1, 2],
@@ -495,7 +495,7 @@ it('preserves prepared page text when the detector provider fails', function ():
 });
 
 it('preserves prepared page text when detection returns malformed output', function (): void {
-    DocumentDetectionAgent::fake(['not json'])->preventStrayPrompts();
+    DocumentDetectionAgent::fake([providerOutput('not json')])->preventStrayPrompts();
     OcrAgent::fake([])->preventStrayPrompts();
 
     $result = app(DocumentExtraction::class)

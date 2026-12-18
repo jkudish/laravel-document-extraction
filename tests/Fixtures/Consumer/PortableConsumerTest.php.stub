@@ -108,14 +108,14 @@ it('proves jMail can consume direct and partial text without surrendering stream
 });
 
 it('proves ReceiptFox can preserve validated exact decimal strings', function (): void {
-    InlineSchemaAgent::fake([json_encode([
+    InlineSchemaAgent::fake([[
         'receipt_number' => 'RF-1042',
         'currency' => 'CAD',
         'purchased_on' => '2026-09-08',
         'subtotal' => '10.00',
         'tax' => '1.30',
         'total' => '11.30',
-    ], JSON_THROW_ON_ERROR)])->preventStrayPrompts();
+    ]])->preventStrayPrompts();
 
     $result = Extraction::fromString('Synthetic ReceiptFox receipt.', 'text/plain')
         ->instructions('Extract source facts; do not calculate or confirm accounting treatment.')
@@ -143,7 +143,7 @@ it('proves ReceiptFox can preserve validated exact decimal strings', function ()
 });
 
 it('rejects ReceiptFox values outside its exact consumer schema before data access', function (): void {
-    InlineSchemaAgent::fake(['{"receipt_number":"RF-1042","currency":"CAD","total":"11.3"}'])
+    InlineSchemaAgent::fake([['receipt_number' => 'RF-1042', 'currency' => 'CAD', 'total' => '11.3']])
         ->preventStrayPrompts();
 
     $result = Extraction::fromString('Synthetic ReceiptFox receipt.', 'text/plain')
@@ -168,14 +168,14 @@ it('proves a third consumer can use a reusable nested shipping-manifest agent', 
     config()->set('extraction.provider', null);
     config()->set('extraction.model', null);
     ShippingManifestAgent::$optionSelectors = [];
-    ShippingManifestAgent::fake([json_encode([
+    ShippingManifestAgent::fake([[
         'manifest_number' => 'MAN-2048',
         'ship_date' => '2026-09-08',
         'packages' => [
             ['handling_unit' => 'pallet', 'quantity' => 2, 'weight_kg' => '315.750'],
             ['handling_unit' => 'carton', 'quantity' => 8, 'weight_kg' => '42.000'],
         ],
-    ], JSON_THROW_ON_ERROR)])->preventStrayPrompts();
+    ]])->preventStrayPrompts();
 
     $result = Extraction::fromString('Synthetic shipping manifest.', 'text/plain')
         ->using(new ShippingManifestAgent)
