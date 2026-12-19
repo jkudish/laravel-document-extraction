@@ -2,6 +2,14 @@
 
 All notable changes to Laravel Document Extraction are documented here.
 
+## [0.2.2] - 2026-12-19
+
+### Fixed
+
+- Rotate a TIFF image with EXIF orientation once during preparation. It was rotated
+  twice and rejected as `unsupported_codec`. HEIC, HEIF and AVIF share this path; their
+  decoder already applies rotation, so they were not affected in the tested runtime.
+
 ## [0.2.1] - 2026-12-19
 
 ### Changed

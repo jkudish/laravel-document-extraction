@@ -327,6 +327,19 @@ it('normalizes every advertised raster codec through the Illuminate Image worker
     'bridged TIFF orientation' => ['oriented.tiff', 1, 2, 3],
 ]);
 
+it('rotates oriented images once and clockwise', function (string $fixture): void {
+    $recorder = preparedRecorder();
+
+    expect(fn () => $recorder->fromPath(imageFixture($fixture))->text())
+        ->toThrow(ProcessingUnavailableException::class, 'OCR execution');
+
+    // Orientation 6 turns the stored red top-left pixel into the displayed top-right pixel.
+    [$left, $right] = array_chunk($recorder->preparations[0]['visuals'][0]['topRow'], 3);
+
+    expect($right[0])->toBeGreaterThan(200)->and($right[1])->toBeLessThan(100)
+        ->and($left[1])->toBeGreaterThan(200);
+})->with(['oriented.jpg', 'oriented.tiff']);
+
 it('rejects animated non-TIFF images instead of silently selecting a frame', function (): void {
     try {
         app(DocumentExtraction::class)->fromPath(imageFixture('animated.gif'))->withoutAi()->text();

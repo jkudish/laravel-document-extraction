@@ -19,7 +19,7 @@ use Laravel\Ai\Contracts\HasStructuredOutput;
 
 final class RecordingPreparedExtraction extends DocumentExtraction
 {
-    /** @var list<array{prepared: PreparedDocument, sourceSha256: string, visuals: list<array{path: string, mime: string, width: int, height: int, bytes: int}>}> */
+    /** @var list<array{prepared: PreparedDocument, sourceSha256: string, visuals: list<array{path: string, mime: string, width: int, height: int, bytes: int, topRow: list<int>}>}> */
     public array $preparations = [];
 
     public function __construct(Repository $config, FilesystemFactory $filesystems, Container $container)
@@ -47,12 +47,18 @@ final class RecordingPreparedExtraction extends DocumentExtraction
                 throw new \RuntimeException('The prepared visual could not be inspected by the test.');
             }
 
+            $image = new \Imagick($page->visualPath);
+            /** @var list<int> $topRow */
+            $topRow = $image->exportImagePixels(0, 0, $size[0], 1, 'RGB', \Imagick::PIXEL_CHAR);
+            $image->clear();
+
             $visuals[] = [
                 'path' => $page->visualPath,
                 'mime' => $size['mime'],
                 'width' => $size[0],
                 'height' => $size[1],
                 'bytes' => $bytes,
+                'topRow' => $topRow,
             ];
         }
 
