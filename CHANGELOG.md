@@ -2,6 +2,20 @@
 
 All notable changes to Laravel Document Extraction are documented here.
 
+## [0.2.1] - 2026-12-19
+
+### Changed
+
+- Allow Laravel AI Pricing `^0.3` and `^0.4.1` alongside `^0.2.1`, so applications
+  can take its newer pricing snapshots. Extraction uses only the cost resolver, quote,
+  completeness and money types, which 0.3 and 0.4 keep compatible.
+
+### Known limitations
+
+- A TIFF image with EXIF rotation is rotated twice during preparation and rejected as
+  `unsupported_codec`. HEIC, HEIF and AVIF take the same path and may be affected. This
+  also affects 0.2.0 and will be fixed in a later release.
+
 ## [0.2.0] - 2026-10-01
 
 ### Changed
