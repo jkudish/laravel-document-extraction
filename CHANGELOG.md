@@ -10,6 +10,13 @@ All notable changes to Laravel Document Extraction are documented here.
   twice and rejected as `unsupported_codec`. HEIC, HEIF and AVIF share this path; their
   decoder already applies rotation, so they were not affected in the tested runtime.
 
+### Changed
+
+- Raise the Laravel / Illuminate support floor to `^13.46`, with an exact 13.46.0
+  minimum verification lane. Composer security advisories published since 0.2.0
+  affect every Laravel 13 release before 13.46.0. Applications on an older Laravel 13
+  release must patch Laravel before adopting 0.2.2.
+
 ## [0.2.1] - 2026-12-19
 
 ### Changed
