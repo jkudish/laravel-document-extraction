@@ -4,7 +4,7 @@ Thank you for helping improve Laravel Document Extraction.
 
 ## Development setup
 
-The package requires PHP 8.4 or 8.5, Laravel 13.23 or newer, Imagick, Poppler, util-linux, and the
+The package requires PHP 8.4 or 8.5, Laravel 13.46 or newer, Imagick, Poppler, util-linux, and the
 PHP extensions declared in `composer.json`.
 
 On Debian 12 or in an Amp orb, the repository provides a repeatable setup:

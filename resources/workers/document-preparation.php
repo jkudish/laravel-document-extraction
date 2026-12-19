@@ -446,6 +446,8 @@ function imageNormalize(array $payload): never
             $sequence->setIteratorIndex($frame);
             $selected = $sequence->getImage();
             $bridgedOrientation = $selected->getImageOrientation();
+            // The PNG would otherwise keep the orientation and be rotated again on decode.
+            $selected->setImageOrientation(Imagick::ORIENTATION_UNDEFINED);
             $selected->setImagePage(0, 0, 0, 0);
             $selected->setImageFormat('png');
             $input = $selected->getImageBlob();

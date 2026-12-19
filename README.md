@@ -15,13 +15,13 @@ composer require "jkudish/laravel-document-extraction:^0.2.0"
 The package requires:
 
 - PHP 8.4 or 8.5
-- Laravel 13.30.0 or newer within Laravel 13
+- Laravel 13.46.0 or newer within Laravel 13
 - Linux with Imagick, Poppler, and util-linux
 - PHP's Fileinfo, Imagick, Mbstring, and XMLReader extensions
 
-Version 0.2.0 requires Laravel AI 1.x and Laravel 13.30.0
-or newer. Applications on Laravel 13.23–13.29 must patch Laravel before upgrading;
-those versions are affected by [CVE-2026-102279](https://github.com/advisories/GHSA-jh5r-qr3c-85q8).
+Version 0.2 requires Laravel AI 1.x. Since 0.2.2 it requires Laravel 13.46.0 or newer,
+because every earlier Laravel 13 release is affected by published security advisories.
+Applications on an older Laravel 13 release must patch Laravel before upgrading.
 
 You may publish the configuration and check your server's native tools:
 

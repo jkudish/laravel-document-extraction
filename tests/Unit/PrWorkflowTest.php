@@ -394,9 +394,9 @@ it('rejects matrix versions outside the secure support policy before status muta
         $harness->remove();
     }
 })->with([
-    'minimum below patched boundary' => [0, '13.29.9'],
-    'minimum must be exact, not a later secure patch' => [0, '13.30.1'],
-    'current below patched boundary' => [1, '13.29.9'],
+    'minimum below patched boundary' => [0, '13.45.9'],
+    'minimum must be exact, not a later secure patch' => [0, '13.46.1'],
+    'current below patched boundary' => [1, '13.45.9'],
 ])->group('pr-workflow');
 
 it('rejects a stale base or runtime before status mutation', function (string $drift): void {
